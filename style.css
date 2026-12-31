@@ -1,0 +1,291 @@
+:root {
+  --bg-deep: #040914;
+  --sapphire: #14366b;
+  --ice-blue: #7cc4ff;
+  --silver-glow: rgba(124, 196, 255, 0.35);
+  --text-main: #f3f8ff;
+  --text-muted: rgba(226, 238, 255, 0.78);
+  --glass-bg: rgba(10, 22, 46, 0.56);
+  --glass-border: rgba(154, 206, 255, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.ny-blue-theme {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: radial-gradient(circle at 50% 0%, #173a73 0%, var(--bg-deep) 70%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 72px 0 36px;
+}
+
+/* Ambient Blue Orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  animation: drift 13s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  width: 360px;
+  height: 360px;
+  background: #1f5bb5;
+  top: -90px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: #4889d6;
+  bottom: -70px;
+  right: -70px;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(36px, 28px) scale(1.1); }
+}
+
+/* Fireworks Canvas */
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating Music Pill */
+.music-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  max-width: calc(100vw - 32px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(8, 18, 38, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.music-pill:hover {
+  border-color: var(--ice-blue);
+  transform: translateY(-2px);
+}
+
+.music-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.eq-bars span {
+  width: 3px;
+  height: 4px;
+  background: var(--ice-blue);
+  border-radius: 2px;
+}
+
+.music-pill.playing .eq-bars span:nth-child(1) {
+  animation: eq 0.8s infinite ease-in-out alternate;
+}
+.music-pill.playing .eq-bars span:nth-child(2) {
+  animation: eq 0.6s infinite 0.15s ease-in-out alternate;
+}
+.music-pill.playing .eq-bars span:nth-child(3) {
+  animation: eq 0.7s infinite 0.3s ease-in-out alternate;
+}
+
+@keyframes eq {
+  0% { height: 4px; }
+  100% { height: 13px; }
+}
+
+/* Main Scene */
+.scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 620px;
+  padding: 16px 20px;
+}
+
+/* Modern Glass Card */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 34px 30px;
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.55), 0 0 40px var(--silver-glow);
+  animation: cardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.chip {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--ice-blue);
+  background: rgba(124, 196, 255, 0.12);
+  border: 1px solid rgba(124, 196, 255, 0.3);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.countdown-tag {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  font-weight: 400;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  margin-bottom: 18px;
+}
+
+.message {
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.message strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.poetry-block {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-left: 2px solid var(--ice-blue);
+  border-radius: 0 14px 14px 0;
+  background: rgba(124, 196, 255, 0.08);
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+  line-height: 1.45;
+  color: #e8f3ff;
+}
+
+.new-year-banner {
+  margin: 22px 0 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(124, 196, 255, 0.18), rgba(20, 54, 107, 0.25));
+  border: 1px solid rgba(154, 206, 255, 0.35);
+  text-align: center;
+}
+
+.ny-sub {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ny-title {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.9rem, 7vw, 2.7rem);
+  font-weight: 400;
+  color: var(--ice-blue);
+  line-height: 1.12;
+}
+
+.share-note {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: rgba(226, 238, 255, 0.65);
+  text-align: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(154, 206, 255, 0.14);
+  font-style: italic;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: scale(0.94) translateY(22px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 520px) {
+  body.ny-blue-theme {
+    align-items: flex-start;
+    padding: 68px 0 28px;
+  }
+
+  .scene {
+    padding: 12px 16px;
+  }
+
+  .card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .music-pill {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    justify-content: center;
+  }
+}
